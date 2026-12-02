@@ -3,7 +3,9 @@ package tn.esprit.autoloc.Services;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Service;
+import tn.esprit.autoloc.Entities.Agence;
 import tn.esprit.autoloc.Entities.Employee;
+import tn.esprit.autoloc.Repositories.AgenceRepository;
 import tn.esprit.autoloc.Repositories.EmployeeRepository;
 
 import java.util.HashSet;
@@ -15,7 +17,7 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class EmployeeServiceImpl implements IEmployee {
     private final EmployeeRepository employeeRepository;
-
+    private final AgenceRepository agenceRepository;
     @Override
     public Employee ajouterEmployee(Employee employee) {
         return employeeRepository.save(employee);
@@ -47,4 +49,24 @@ public class EmployeeServiceImpl implements IEmployee {
         }
         throw new RuntimeException("Employee introuvable avec l'id : " + employee.getIdEmployee());
     }
+    @Override
+    public Employee desaffecterEmploye(Long idEmploye) {
+        Employee employee = employeeRepository.findById(idEmploye).orElseThrow(() -> new RuntimeException("Employee introuvable " ));
+        employee.setAgence(null);
+        return employeeRepository.save(employee);
+    }
+    @Override
+    public Employee affecterEmploye(Long idEmploye, Long idAgence) {
+        Employee employee = employeeRepository.findById(idEmploye)
+                .orElseThrow(() -> new RuntimeException("Employé introuvable"));
+
+        Agence agence = agenceRepository.findById(idAgence)
+                .orElseThrow(() -> new RuntimeException("Agence introuvable"));
+
+        employee.setAgence(agence);
+
+        return employeeRepository.save(employee);
+    }
+
+
 }

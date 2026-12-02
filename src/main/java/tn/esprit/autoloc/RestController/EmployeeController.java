@@ -38,4 +38,14 @@ public class EmployeeController {
     public Employee updateEmployee(@RequestBody Employee employee) {
         return iEmployee.modifierEmployee(employee);
     }
+    @PutMapping("/DesaffecterEmploye/{idEmployee}")
+    public Employee desaffecter(@PathVariable Long idEmployee) {
+        return iEmployee.desaffecterEmploye(idEmployee);
+    }
+
+    @PutMapping("/AffecterEmploye/{idEmployee}/Agence/{idAgence}")
+    public Employee affecter(@PathVariable Long idEmployee, @PathVariable Long idAgence) {
+        return iEmployee.affecterEmploye(idEmployee, idAgence);
+    }
+
 }

@@ -12,4 +12,6 @@ public interface IEmployee {
     List<Employee> recupererEmployees();
     Set<Employee> findEmployees();
     Employee recupererEmployeeById(Long id);
+    Employee desaffecterEmploye(Long idEmploye);
+    Employee affecterEmploye(Long idEmploye, Long idAgence);
 }
