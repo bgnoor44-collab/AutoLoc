@@ -56,4 +56,13 @@ public class ReservationController {
             @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         return iReservation.rechercherDateDebutApres(date);
     }
+    @GetMapping("/GetByClient/{idClient}")
+    public List<Reservation> getReservationsByClient(@PathVariable Long idClient) {
+        return iReservation.getReservationsByClient(idClient);
+    }
+
+    @GetMapping("/CountByClient")
+    public List<Object[]> countReservationsByClient() {
+        return iReservation.countReservationsByClient();
+    }
 }

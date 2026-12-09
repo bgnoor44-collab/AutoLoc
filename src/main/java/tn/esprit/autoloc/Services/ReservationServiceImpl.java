@@ -64,5 +64,14 @@ public class ReservationServiceImpl implements IReservation {
     public List<ReservationResponseDto> rechercherDateDebutApres(LocalDate date) {
         return reservationMapper.toResponseDtoList(reservationRepository.findByDateDebutAfter(date));
     }
+    @Override
+    public List<Reservation> getReservationsByClient(Long idClient) {
+        return reservationRepository.getReservationsByClient(idClient);
+    }
+
+    @Override
+    public List<Object[]> countReservationsByClient() {
+        return reservationRepository.countReservationsByClient();
+    }
 
 }

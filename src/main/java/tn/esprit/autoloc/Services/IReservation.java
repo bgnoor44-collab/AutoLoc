@@ -17,4 +17,6 @@ public interface IReservation {
     List<ReservationResponseDto> recupererToutesLesReservations();
     List<ReservationResponseDto> recupererReservationsParClient(Long idClient);
     List<ReservationResponseDto> rechercherDateDebutApres(LocalDate date);
+    List<Reservation> getReservationsByClient(Long idClient);
+    List<Object[]> countReservationsByClient();
 }

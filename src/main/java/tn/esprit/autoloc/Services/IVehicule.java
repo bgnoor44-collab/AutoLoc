@@ -21,4 +21,6 @@ public interface IVehicule {
     List<Vehicule> rechercherTarifSuperieur(BigDecimal tarif);
     List<Vehicule> rechercherMarqueEtDisponible(String marque);
     List<Vehicule> recupererDisponiblesTriesParTarifCroissant();
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
+    List<Object[]> countVehiculesByAgence();
 }
